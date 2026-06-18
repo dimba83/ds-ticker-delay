@@ -7,6 +7,12 @@ Spoiler aus: Tab-Titel, Schlagzeile und die Spielstand-Anzeige.
 
 > Inoffizielles, privates Projekt. Steht in keiner Verbindung zu derStandard.
 
+## Screenshots
+
+| Liveticker mit aktiver Erweiterung | Einstellungen (Popup) |
+| --- | --- |
+| ![Liveticker mit aktiver Erweiterung](screenshots/screenshot1.png) | ![Einstellungen im Popup](screenshots/screenshot2.png) |
+
 ## Was sie macht
 
 - **Verzögerung** – jeder neue Ticker-Eintrag wird einstellbar (0–120 s)
