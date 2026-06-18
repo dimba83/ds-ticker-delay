@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <style>
+    :root { --accent:#e00085; }
+    * { box-sizing: border-box; }
+    body {
+      width: 260px; margin: 0; padding: 14px;
+      font: 14px/1.45 system-ui, -apple-system, sans-serif;
+      color: #16181d; background: #fff;
+    }
+    h1 { font-size: 15px; margin: 0 0 2px; }
+    .sub { font-size: 12px; color: #777; margin: 0 0 12px; }
+    .status {
+      display: flex; align-items: center; gap: 7px;
+      font-size: 13px; background: #f4f4f6; border-radius: 8px;
+      padding: 7px 10px; margin-bottom: 12px;
+    }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: #f55; }
+    .dot.on { background: #3cba54; }
+    .row { display: flex; align-items: center; justify-content: space-between; margin: 10px 0; }
+    label { user-select: none; }
+    input[type="range"] { width: 100%; accent-color: var(--accent); }
+    .delaybar { margin: 10px 0 4px; }
+    .delayval { font-weight: 700; color: var(--accent); }
+    .check { display: flex; align-items: center; gap: 8px; margin: 9px 0; cursor: pointer; }
+    .check input { accent-color: var(--accent); width: 16px; height: 16px; }
+    button {
+      width: 100%; border: 0; border-radius: 8px; padding: 9px;
+      font-weight: 600; cursor: pointer; margin-top: 6px;
+    }
+    .flush { background: var(--accent); color: #fff; }
+    .flush:hover { background: #c40075; }
+    .switch { display:flex; align-items:center; justify-content:space-between; margin-bottom:6px; }
+    .toggle { position: relative; width: 42px; height: 24px; }
+    .toggle input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position:absolute; inset:0; background:#ccc; border-radius:24px; transition:.2s; cursor:pointer;
+    }
+    .slider::before {
+      content:""; position:absolute; width:18px; height:18px; left:3px; top:3px;
+      background:#fff; border-radius:50%; transition:.2s;
+    }
+    .toggle input:checked + .slider { background: var(--accent); }
+    .toggle input:checked + .slider::before { transform: translateX(18px); }
+
+    /* hover-info tooltips */
+    [data-tip] { cursor: help; }
+    .check[data-tip] > span.lbl,
+    b[data-tip], .delaybar[data-tip] {
+      text-decoration: underline dotted rgba(0,0,0,.35);
+      text-underline-offset: 3px;
+    }
+    #tip {
+      position: fixed; z-index: 99999; max-width: 230px;
+      background: #16181d; color: #fff; font-size: 12px; line-height: 1.4;
+      padding: 8px 10px; border-radius: 8px; box-shadow: 0 6px 18px rgba(0,0,0,.4);
+      pointer-events: none; opacity: 0; transition: opacity .12s; visibility: hidden;
+    }
+    #tip.show { opacity: 1; visibility: visible; }
+  </style>
+</head>
+<body>
+  <h1>Ticker-Delay</h1>
+
+  <div class="switch">
+    <b data-tip="Schaltet die gesamte Verzögerung ein oder aus. Aus = der Ticker läuft wieder in Echtzeit.">Aktiviert</b>
+    <label class="toggle"><input type="checkbox" id="enabled"><span class="slider"></span></label>
+  </div>
+
+  <div class="status">
+    <span class="dot" id="dot"></span>
+    <span id="statusText">…</span>
+    <span style="margin-left:auto">Puffer: <b id="buf">0</b></span>
+  </div>
+  <div class="status" style="margin-top:-6px">
+    <span id="matchText">Spiel: —</span>
+  </div>
+
+  <div class="delaybar" data-tip="Wie lange jeder neue Ticker-Eintrag zurückgehalten wird, bevor er erscheint. Stell den Wert auf den Vorsprung des Tickers gegenüber deinem TV-Bild ein.">
+    Verzögerung: <span class="delayval"><span id="delayVal">45</span> s</span>
+  </div>
+  <input type="range" id="delay" min="0" max="120" step="5" value="45">
+
+  <label class="check" data-tip="Friert den Titel des Browser-Tabs ein, damit dort nicht der aktuelle Spielstand mitläuft."><input type="checkbox" id="freezeTitle"> <span class="lbl">Tab-Titel einfrieren</span></label>
+  <label class="check" data-tip="Ersetzt die große Schlagzeile (die oft den Spielstand verrät) durch einen neutralen Text."><input type="checkbox" id="neutraliseH1"> <span class="lbl">Überschrift neutralisieren</span></label>
+  <label class="check" data-tip="Blendet die blaue Anzeigetafel mit Spielstand und Torschützenliste komplett aus."><input type="checkbox" id="hideInfobox"> <span class="lbl">Spielstand-Box ausblenden</span></label>
+  <label class="check" data-tip="Zeigt statt eines zurückgehaltenen Eintrags einen Countdown mit Balken an, der anzeigt, wann er erscheint. Verrät nur DASS etwas kommt, nicht WAS."><input type="checkbox" id="showCountdown"> <span class="lbl">Countdown bei neuen Einträgen</span></label>
+  <label class="check" data-tip="Hört automatisch auf zu verzögern, sobald das Spielende erkannt wird (Schlusspfiff). Praktisch zum Nachlesen nach dem Spiel."><input type="checkbox" id="matchAware"> <span class="lbl">Nur während des Spiels verzögern</span></label>
+  <label class="check" data-tip="Zeigt eine kleine Status-Box direkt auf der Seite: Status, Spielphase, Puffer-Anzahl und einen Sofort-anzeigen-Knopf."><input type="checkbox" id="showHud"> <span class="lbl">Anzeige auf der Seite</span></label>
+
+  <button class="flush" id="flush" data-tip="Zeigt alle aktuell zurückgehaltenen Einträge sofort an und leert den Puffer.">Jetzt alle anzeigen</button>
+
+  <div id="tip"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

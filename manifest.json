@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "derStandard Liveticker Delay",
+  "version": "1.2.0",
+  "description": "Verzögert die Einträge im derStandard-Liveticker, damit er nicht dem TV-Stream vorauseilt. Spoiler-Schutz für Titel und Überschrift.",
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.derstandard.at/jetzt/livebericht/*",
+        "https://www.derstandard.de/jetzt/livebericht/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Ticker-Delay",
+    "default_icon": {
+      "16": "icons/16.png",
+      "48": "icons/48.png",
+      "128": "icons/128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  }
+}
